@@ -128,6 +128,16 @@ class TestStoreFallback(unittest.TestCase):
             with patch("cal.digest.STORE", path):
                 self.assertEqual(store_events("Nope", date(2026, 12, 13), date(2026, 12, 20), LOCAL_TZ), [])
 
+    def test_unreadable_store_logs_and_yields_nothing(self):
+        """A LaunchAgent cannot read the store; that must not raise."""
+        with tempfile.TemporaryDirectory() as directory:
+            path = self._store(directory, [])
+            path.chmod(0o000)
+            with patch("cal.digest.STORE", path), patch("cal.digest.log") as logger:
+                self.assertEqual(store_events("Family Feeds", date(2026, 12, 13), date(2026, 12, 20), LOCAL_TZ), [])
+            self.assertIn("No Calendar access", logger.call_args[0][0])
+            path.chmod(0o600)
+
     def test_missing_store_yields_nothing(self):
         with patch("cal.digest.STORE", Path("/nonexistent/Calendar.sqlitedb")):
             self.assertEqual(store_events("Family Feeds", date(2026, 12, 13), date(2026, 12, 20), LOCAL_TZ), [])

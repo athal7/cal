@@ -57,7 +57,13 @@ def store_events(calendar, start, end, tz):
         return []
     start_dt = datetime.combine(start, datetime.min.time(), tzinfo=tz)
     end_dt = datetime.combine(end, datetime.min.time(), tzinfo=tz)
-    con = sqlite3.connect(f"file:{STORE}?mode=ro", uri=True)
+    try:
+        con = sqlite3.connect(f"file:{STORE}?mode=ro", uri=True)
+    except sqlite3.Error as exc:
+        # A LaunchAgent has no Calendar (TCC) permission, so this is the usual
+        # outcome there; say so plainly instead of raising a nightly traceback.
+        log(f"No Calendar access ({exc}) and ical returned nothing — cannot read {STORE}", TAG)
+        return []
     con.row_factory = sqlite3.Row
     try:
         row = con.execute(
