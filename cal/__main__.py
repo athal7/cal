@@ -8,6 +8,7 @@ Subcommands:
     lunch       Block lunch on calendar when meetings threaten the 11am–1pm window.
     family      Fetch events from ICS feeds and add conflict-free ones to a family calendar.
     babysitter  Flag evening/weekend events that may need babysitter coverage.
+    digest      File one weekly reminder listing the next seven days of family events.
 
 Usage:
     cal-automation <subcommand>
@@ -24,6 +25,8 @@ def main():
 
     if subcommand == "babysitter":
         from cal.babysitter import main as cmd_main
+    elif subcommand == "digest":
+        from cal.digest import main as cmd_main
     elif subcommand == "family":
         from cal.family import main as cmd_main
     elif subcommand == "lunch":

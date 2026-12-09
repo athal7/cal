@@ -1,13 +1,13 @@
 # cal-automation package
 
-Python package with entry point `cal-automation {babysitter,family,lunch,sync}`. Tests: `python3 -m unittest discover -s tests -q`.
+Python package with entry point `cal-automation {babysitter,digest,family,lunch,sync}`. Tests: `python3 -m unittest discover -s tests -q`.
 
 ## Config source
 
 All calendar config comes from `$XDG_CONFIG_HOME/cal/config.json` (default `~/.config/cal/config.json`):
 - `calendars` — calendar names, sync rules, inbound windows, ignore patterns
 - `feeds` — ICS feed URLs for family-scheduler
-- `reminders` — reminders list config for babysitter-check; `sites` — other family event APIs
+- `reminders` — reminders list config for babysitter-check and family-digest; `sites` — other family event APIs
 
 ## Dependencies
 
